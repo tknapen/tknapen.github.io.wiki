@@ -31,19 +31,22 @@
 * Calibrate eye tracker
 * When in correct position, tape secure eye tracker + illuminator
 
-Install:
+## Install:
+
 1. Breathing apparatus
 2. Alarm bell
 3. Button boxes
 4. Heart rate monitor (metal box can be positioned near feet)
-Then position participant in scanner using either the scanline or manual positioning. When doing this manually, the ridge of the bed separating the bed part to the physiology connector part should line up with the ridge dividing the bed base from the scanner bore
 
+Then position participant in scanner using either the scanline or manual positioning. When doing this manually, the ridge of the bed separating the bed part to the physiology connector part should line up with the ridge dividing the bed base from the scanner bore
 
 
 At this point the eye tracker has been put into position, and the participant has been put in the scanner. The following steps can be done concurrently with eye tracker calibration, participant instruction, titrating stimulus values, etc.
 
 ## In the console:
+
 ### First preps
+
 * Select PPU+Resp for retroicor, check signal quality
 * Perform first prep scans
 * Survey 
@@ -70,6 +73,7 @@ At this point the eye tracker has been put into position, and the participant ha
 * Make sure the curtain is closed
 * For further scans, check the use of 3rd party shimming setting in setup. 
 * Run ‘Viewer’, the single-band EPI scan that allows visualization of the image that the multiband scans will have only after reconstruction.
+
 ### For export of data:
     * Make sure the FTP drive is mapped (S:\)
     * If not:
