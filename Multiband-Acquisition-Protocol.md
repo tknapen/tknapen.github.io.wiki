@@ -75,17 +75,17 @@ At this point the eye tracker has been put into position, and the participant ha
 * Run ‘Viewer’, the single-band EPI scan that allows visualization of the image that the multiband scans will have only after reconstruction.
 
 ### For export of data:
-    * Make sure the FTP drive is mapped (S:\)
-    * If not:
-    * Open command window (Start -> run -> type ‘cmd’)
-    * Type ‘net use’, it will say that FTP in not available
-    * Type ‘net use /delete *’
-    * Go to G:\Site\SC and run connect-share.bat
-    * This should map the FTP share (check by going to S:\), if not:
-    * Open command window
-    * Edit the connect-share.bat file to get the command (second line)
-    * Directly enter this command in the command window
-    * FTP share should now be available
+* Make sure the FTP drive is mapped (S:\)
+* If not:
+    - Open command window (Start -> run -> type ‘cmd’)
+    - Type ‘net use’, it will say that FTP in not available
+    - Type ‘net use /delete *’
+    - Go to G:\Site\SC and run connect-share.bat
+    - This should map the FTP share (check by going to S:\), if not:
+    - Open command window
+    - Edit the connect-share.bat file to get the command (second line)
+    - Directly enter this command in the command window
+    - FTP share should now be available
 
 ## Important during scanning of experiment (continually):
 
@@ -96,7 +96,6 @@ At this point the eye tracker has been put into position, and the participant ha
 * Select Subject -> select *raw*, *log*, *physlog*
 * Export Raw data to ftp server
 * Delete file when nearing full database
-
 
 ### Between participants
 * Swap batteries for Eye tracker and physio
