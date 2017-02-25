@@ -33,7 +33,7 @@ This page details the protocol for scanning at the 7T with the multiband patch.
 * Calibrate eye tracker
 * When in correct position, tape secure eye tracker + illuminator
 
-## Install:
+### Install:
 
 1. Breathing apparatus
 2. Alarm bell
@@ -94,7 +94,6 @@ At this point the eye tracker has been put into position, and the participant ha
 ### For all EPIs:
 * Scan epi (& topup, if applicable)
 * Go to gyrotools export tool (Start -> Gyrotools - > *gtPacknGo*)
-
 * Select Subject -> select all three of: *raw*, *log*, *physlog*
 * Export Raw data to ftp server
 * Delete file when nearing full database, after double triple quadruple checking
