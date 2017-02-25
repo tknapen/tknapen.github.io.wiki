@@ -1,5 +1,7 @@
 # Protocol 7T whole-brain multiband scanning
 
+This page details the protocol for scanning at the 7T with the multiband patch.
+
 ## If you scan at the beginning of the day:
 * Switch all cables from ‘Release 5 classic’ to ‘Release 3 classic’ computer (in Philips cabinet)
 * Shut down scanner software if running.
@@ -90,12 +92,12 @@ At this point the eye tracker has been put into position, and the participant ha
 ## Important during scanning of experiment (continually):
 
 ### For all EPIs:
-* Scan epi & topup
-* Go to gyrotools export tool (Start -> Gyrotools - > gtPacknGo)
+* Scan epi (& topup, if applicable)
+* Go to gyrotools export tool (Start -> Gyrotools - > *gtPacknGo*)
 
-* Select Subject -> select *raw*, *log*, *physlog*
+* Select Subject -> select all three of: *raw*, *log*, *physlog*
 * Export Raw data to ftp server
-* Delete file when nearing full database
+* Delete file when nearing full database, after double triple quadruple checking
 
 ### Between participants
 * Swap batteries for Eye tracker and physio
@@ -103,12 +105,3 @@ At this point the eye tracker has been put into position, and the participant ha
 
 If you scan at the end of the day:
 Switch all cables from ‘Release 3 classic’ to ‘Release 5 classic’ computer (in Philips cabinet)
-
-## What to do with data:
-* Download Raw data from ftp server (/data/projects/Visual7T/...) to Aeneas/Spinoza server
-* Run conversion on Aeneas/Spinoza using CReconCL:
-* Inputs for CReconCL: 
-    * raw and lab file of the session’s reference scan
-    * raw and lab file of the run’s EPI scan
-* Find MB_PRF_convert.py in Slack, which automates the reconstruction of a whole session worth of multiband EPIs using CReconCL
-* Then, use r2ascript.m MATLAB script for conversion of PAR/REC pairs to .nii.gz
