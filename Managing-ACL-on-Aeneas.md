@@ -1,12 +1,12 @@
 We use [Eiciel](http://rofi.roger-ferrer.org/eiciel/) to manage access right to directories & files on Aeneas. 
 
 ### How to start Eiciel
-Run the following command once before starting Eiciel (replace USER with your username):    
+Run the following command once before starting Eiciel (replace `USER` with your Aeneas username):    
 
      $ sudo su    
      # xauth add $(xauth -f ~USER/.Xauthority list|tail -1)    
 
-You have to do this everything you re-login to Aeneas. After this you can run this (as normal user):  
+You have to do this everything you login to Aeneas. After this you can run this (as normal user) for the rest of the session:  
  
      $ sudo eiciel    
 
@@ -51,5 +51,6 @@ Now run this to install Eiciel:
 
 Et voila!
 
-_**Note:** alien bumps the minor version number of the package so it will be 1 higher than the deb. This is not a typo!_
+_**Note:** `alien` bumps the minor version number of the package so it will be 1 higher than the deb. This is not a typo!_
+
 _**Note 2:** the exact filenames used here will depend on the version of the deb-package you get!_
