@@ -42,7 +42,7 @@ In the file that opens comment out the following lines (under %files):
     %dir %attr(0755, root, root) "/usr/bin"
     %dir %attr(0755, root, root) "/usr/lib"
 
-and save the file (ctrl+x, y). It will ask if you want to continue, press Y. 
+and save the file (`ctrl+x`, `y`). It will ask if you want to continue, press `y`. 
 
 #### Install Eiciel
 Now run this to install Eiciel:
