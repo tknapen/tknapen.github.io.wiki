@@ -6,7 +6,7 @@ Run the following command once before starting Eiciel (replace `USER` with your 
      $ sudo su    
      # xauth add $(xauth -f ~USER/.Xauthority list|tail -1)    
 
-You have to do this everything you login to Aeneas. After this you can run this (as normal user) for the rest of the session:  
+You have to do this everything you login to Aeneas. Afterwards you can run this (as normal user) for the rest of the session:  
  
      $ sudo eiciel    
 
