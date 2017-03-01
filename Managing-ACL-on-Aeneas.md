@@ -51,4 +51,5 @@ Now run this to install Eiciel:
 
 Et voila!
 
-_**Note:** the exact filenames used here will depend on the version of the deb-package you get!_
+_**Note:** alien bumps the minor version number of the package so it will be 1 higher than the deb. This is not a typo!_
+_**Note 2:** the exact filenames used here will depend on the version of the deb-package you get!_
