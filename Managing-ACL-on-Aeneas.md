@@ -1,4 +1,6 @@
-We use [Eiciel](http://rofi.roger-ferrer.org/eiciel/) to manage access right to directories & files on Aeneas. 
+Managing ACL can either be done from the command line (using `setfacl` and `getfacl`), see [this link](http://bencane.com/2012/05/27/acl-using-access-control-lists-on-linux/) for good information on that.
+
+Or you can use the graphical tool [Eiciel](http://rofi.roger-ferrer.org/eiciel/) to manage access right to directories & files on Aeneas. 
 
 ### How to start Eiciel
 Run the following command once before starting Eiciel (replace `USER` with your Aeneas username):    
