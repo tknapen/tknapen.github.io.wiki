@@ -40,35 +40,24 @@ node230 tutorial for all commands to work like described here.
 
     Enter the following, and save. It could be that you have zsh instead of bash, in which case you'll need to change `~/.zshrc` instead.
 
-```> alias \'insert preferred alias name\'=\'jupyter notebook \--ip=0.0.0.0
-> \--port=XXXX \--no-browser\'```
+```
+> alias \'insert preferred alias name\'=\'jupyter notebook \--ip=0.0.0.0
+> \--port=XXXX \--no-browser\'
+```
 
 
 
-9.  Set-up an alias that starts an ssh connection to node230.labs.vu.nl
+7.  Set-up an alias that starts an ssh connection to node230.labs.vu.nl
     that has port forwarding enabled on the port your jupyter notebook
     runs.
 
     `$EDITOR \~/.bash_profile`
 
-    2.  Move to the first free line of the file using the arrow keys and
-        press \'I\' once you are there to enter the insert mode (it
-        should say -- INSERT -- in the bottom left of the screen)
-
-    3.  Enter the following:
-
+```
 > alias \'insert preferred alias name\'=\'ssh node230.labs.vu.nl -L
 > XXXX:localhost:XXXX\'
-
-4.  Press \'Esc\' and enter \':x!\' (It will appear in the bottom left
-    of the screen). After pressing \'Enter\' this will save and exit the
-    file.
-
-5.  Restart your terminal
-
-```{=html}
-<!-- -->
 ```
+
 10. Start your ssh connection to node230.labs.vu.nl with the alias
     set-up in step 9.3
 
