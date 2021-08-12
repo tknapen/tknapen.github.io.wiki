@@ -1,7 +1,6 @@
 # How to set up a Jupyter notebook (lab) server on `node230.labs.vu.nl`
 
-This tutorial requires you to have followed [https://github.com/tknapen/tknapen.github.io/wiki/Connecting-to-our-server-behind-a-firewall](the keyless access to
-node230 tutorial) for all commands to work like described here.
+This tutorial requires you to have followed [the tutorial to create keyless access to our server](https://github.com/tknapen/tknapen.github.io/wiki/Connecting-to-our-server-behind-a-firewall) for all commands to work as described here.
 
 1.  Connect to node230.labs.vu.nl
 
