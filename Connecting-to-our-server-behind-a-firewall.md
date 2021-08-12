@@ -1,0 +1,91 @@
+# How to connect to node230.labs.vu.nl from your local machine
+
+## Set-up keyless access to `aeneas.labs.vu.nl`
+
+Because the server `node230.labs.vu.nl` is protected against access from
+outside the university network you need first access `aeneas.labs.vu.nl`,
+which is reachable from outside.
+
+1.  Request login credentials for both `aeneas.labs.vu.nl` and `node230.labs.vu.nl` from admin
+
+    From now on replace any mentioning of $USER in commands
+        with the username provided by your system admin without any
+        apostrophes. (in the present writing the username is going to be
+        $USER, which assumes the local and remote machines all have the same username)
+
+2.  Open terminal and create authentication SSH-Keygen keys on your own machine
+
+    - `ssh-keygen -t rsa`
+    - Press \'Enter\' three times to create the .ssh
+        directory and save the login to be without passphrase. If you
+        want the access to be more secure just enter your desired
+        passphrase, but you will need to re-enter this whenever you connect.
+
+3.  Connect to `aeneas.labs.vu.nl` and create a `~/.ssh` folder to store the
+    keys later on
+
+    - `ssh $USER@aeneas.labs.vu.nl mkdir -p .ssh`
+    - When entering this command for the first time you will need to enter \'yes\' to add `aeneas.labs.vu.nl` to the list of known hosts
+    - Enter the password you were given by your administrator
+
+4.  Upload generate public keys to `aeneas.labs.vu.nl`
+
+    - `cat .ssh/id_rsa.pub | ssh $USER@aeneas.labs.vu.nl "cat >> .ssh/authorized_keys"`
+    - Enter the password you were given by your administrator
+
+5.  Set permissions on `aeneas.labs.vu.nl`
+
+    - `ssh $USER@aeneas.labs.vu.nl "chmod 700 .ssh; chmod 640 .ssh/authorized_keys"`
+
+6.  You should now be able to connect to `aeneas.labs.vu.nl` without needing to enter a password.
+
+## Set-up keyless access to `node230.labs.vu.nl` with `aeneas.labs.vu.nl` as an entry point server 
+
+To be able to connect to `node230.labs.vu.nl` you need to first be able to
+access `aeneas.labs.vu.nl` and configure it as a jump server / proxy. By
+using `aeneas.labs.vu.nl` as a jump server `node230.labs.vu.nl` will see the
+connection coming from inside the university network.
+
+1.  Edit `.ssh/config` on your own machine to use `aeneas.labs.vu.nl` as a jump server.
+
+    `$EDITOR \~/.ssh/config`
+
+    Insert the following at the top of the file:
+```
+Host *
+  ForwardAgent yes
+  ForwardX11 yes
+  IdentityFile ~/.ssh/id_rsa
+  ServerAliveInterval 30
+  ServerAliveCountMax 5
+Host node230.labs.vu.nl
+  User $USER
+  ProxyCommand ssh $USER@aeneas.labs.vu.nl -W %h:%p
+```
+
+4.  Save this file and exit.
+
+5.  Try connecting to `node230.labs.vu.nl` to check if the steps above
+    were followed correctly
+
+    - `ssh node230.labs.vu.nl`
+
+        - When entering this command for the first time you will need
+            to enter _"yes"_ to add `aeneas.labs.vu.nl` to the list of
+            known hosts
+        - Enter the password you were given by your administrator
+
+3.  Exit the ssh connection with `node230.labs.vu.nl` by entering `exit`
+
+4.  Connect to `aeneas.labs.vu.nl` and create the `~/.ssh` folder to store the keys later on - this is similar to what we did for the entry point server `aeneas.labs.vu.nl`
+
+    - `ssh node230.labs.vu.nl mkdir -p .ssh`
+    - Enter the password you were given by your administrator
+
+5.  Copy the keys you generated in the beginning from your local machine
+    to the `~/.ssh` folder on `node230.labs.vu.nl`
+
+    -`cat \~/.ssh/id_rsa.pub | ssh node230.labs.vu.nl "cat >> ~/.ssh/authorized_keys"`
+    - Enter the password you were given by your administrator
+
+6.  You should now be able to connect to `node230.labs.vu.nl` without needing to enter a password.
