@@ -22,6 +22,10 @@ This tutorial requires you to have followed [the tutorial to create keyless acce
 
     ***NOTE:*** it's easiest to store all of the github repos you clone and work with in a directory such as `~/projects/`. That way, you can install these packages into different environments using `pip install -e ` or `python setup.py develop` (which do almost the same thing), and edit them all in one fell swoop. 
 
+    ***NOTE:*** it's also helpful to install all software you'll need (such as FSL, FreeSurfer, etc.) in a directory in your home folder (it's your responsibility to install these - no admin will do it for you). A descriptive path is `~/software` :) 
+
+    ***NOTE:*** at some point it may make more sense to install these dependencies and software into a docker container, and work in that as a fully replicable environment. To make that work, however, things get complicated, fast. 
+
 5.  Now you need to decide which port you will use to run the notebook on so that you can access it from your local browser. As ports can't be used by two programs/users at the same time its best to ask your admin which ports he already uses. A port number is made up of four numbers. A good range to choose from would be 8000-9000, because these are rarely used by vital programs running on the server. From now on replace XXXX with your chosen port number.
 
 6.  Set-up alias on `node230.labs.vu.nl` that starts a notebook without browser window
@@ -37,24 +41,13 @@ This tutorial requires you to have followed [the tutorial to create keyless acce
 7.  Now, on your own machine, set-up an alias (shell function) that starts an ssh connection to node230.labs.vu.nl that has port forwarding enabled on the port your jupyter notebook runs. This allows your machine to pretend it's accessing itself, when in reality ssh is piping everything to our server that's even behind a firewall. If using zsh, edit `~/.zshrc`
 
     - `$EDITOR \~/.bash_profile`
+    - In the following, the browser Safari is being called to open a website at localhost. It's accessing Jupyter Lab as you can see from the `/lab?` path ending. If you want to access just the notebooks, use `/tree?`. It's the same underlying server if everything's installed okay. You can of course do these things separately, but this function is an easy shorthand. Add this to your settings file:
 
-```
-function jlr {
-        ssh -Y -fN -L localhost:${1}:localhost:${1} $USER@node230.labs.vu.nl;
-        open -a Safari "https://localhost:${1}/lab?"
-}
-```
+        ```
+        function jlr {
+                ssh -Y -fN -L localhost:${1}:localhost:${1} $USER@node230.labs.vu.nl;
+                open -a Safari "https://localhost:${1}/lab?"
+        }
+        ```
 
-    Here, the browser Safari is being called to open a website at localhost. It's accessing Jupyter Lab as you can see from the `/lab?` path ending. If you want to access just the notebooks, use `/tree?`. It's the same underlying server if everything's installed okay.
-
-    You can of course do these things separately, but this function is an easy shorthand. 
-
-8. Start your ssh connection to `node230.labs.vu.nl` with the alias
-    set-up in step 9.3
-
-9. Start the jupyter notebook on `node230.labs.vu.nl` with the alias
-    set-up in 7.3
-
-10. Open your preferred browser and enter \'localhost:XXXX\'
-
-11. You should now see the jupyter notebook interface.
+8.   You should now see the jupyter notebook interface, and you can work to your heart's content in the browser. 
