@@ -85,7 +85,7 @@ Host node230.labs.vu.nl
 5.  Copy the keys you generated in the beginning from your local machine
     to the `~/.ssh` folder on `node230.labs.vu.nl`
 
-    -`cat \~/.ssh/id_rsa.pub | ssh node230.labs.vu.nl "cat >> ~/.ssh/authorized_keys"`
+    - `cat \~/.ssh/id_rsa.pub | ssh node230.labs.vu.nl "cat >> ~/.ssh/authorized_keys"`
     - Enter the password you were given by your administrator
 
 6.  You should now be able to connect to `node230.labs.vu.nl` without needing to enter a password.
