@@ -1,8 +1,7 @@
-# How to set-up jupyter notebooks on node230.labs.vu.nl
-=====================================================
+# How to set up a Jupyter notebook (lab) server on `node230.labs.vu.nl`
 
-This tutorial requires you to have followed the keyless access to
-node230 tutorial for all commands to work like described here.
+This tutorial requires you to have followed (Connecting-to-our-server-behind-a-firewall.md)[the keyless access to
+node230 tutorial] for all commands to work like described here.
 
 1.  Connect to node230.labs.vu.nl
 
@@ -14,14 +13,13 @@ node230 tutorial for all commands to work like described here.
 3.  Install anaconda on `node230.labs.vu.nl` (replace file name with the
     name of the downloaded file)
 
-    Command: `bash AnacondaVERSION-Linux-x86_64.sh`
+    - `bash AnacondaVERSION-Linux-x86_64.sh`
 
-4.  Set-up an anaconda environment in which to run your analyses. The
-    documentation for working with environments is here:
-    <https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html>.
+4.  Set up an anaconda environment in which to run your analyses. The
+    documentation for working with environments is (here)[https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html].
     We're using the full intel python stack here, to avoid having to install a lot of dependencies.
 
-    Command: `conda env create -n myanalysis python=3.8 intelpython3_full`
+    - `conda env create -n myanalysis python=3.8 intelpython3_full`
 
     Depending on your project, you'll also have to install a bunch of dependencies such as `nilearn, nibabel, cifti` using `conda install`. For projects closer to home (the lab's projects or those of collaborators, for instance), download/clone and `pip install -e _package_`
 
@@ -41,27 +39,24 @@ node230 tutorial for all commands to work like described here.
     Enter the following, and save. It could be that you have zsh instead of bash, in which case you'll need to change `~/.zshrc` instead.
 
 ```
-> alias \'insert preferred alias name\'=\'jupyter notebook \--ip=0.0.0.0
-> \--port=XXXX \--no-browser\'
+alias start_jupyter 'jupyter notebook --ip=0.0.0.0 --port=XXXX --no-browser'
 ```
 
+7.  Now, on your own machine, set-up an alias that starts an ssh connection to node230.labs.vu.nl that has port forwarding enabled on the port your jupyter notebook runs. This allows your machine to pretend it's accessing itself, when in reality ssh is piping everything to our server that's even behind a firewall. If using zsh, edit `~/.zshrc`
 
-
-7.  Set-up an alias that starts an ssh connection to node230.labs.vu.nl
-    that has port forwarding enabled on the port your jupyter notebook
-    runs.
-
-    `$EDITOR \~/.bash_profile`
+    - `$EDITOR \~/.bash_profile`
 
 ```
-> alias \'insert preferred alias name\'=\'ssh node230.labs.vu.nl -L
-> XXXX:localhost:XXXX\'
+function jlr {
+        ssh -Y -fN -L localhost:${1}:localhost:${1} $USER@node230.labs.vu.nl;
+        open -a Safari "https://localhost:${1}/lab?"
+}
 ```
 
-10. Start your ssh connection to node230.labs.vu.nl with the alias
+10. Start your ssh connection to `node230.labs.vu.nl` with the alias
     set-up in step 9.3
 
-11. Start the jupyter notebook on node230.labs.vu.nl with the alias
+11. Start the jupyter notebook on `node230.labs.vu.nl` with the alias
     set-up in 7.3
 
 12. Open your preferred browser and enter \'localhost:XXXX\'
