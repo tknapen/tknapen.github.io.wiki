@@ -1,7 +1,7 @@
 # How to set up a Jupyter notebook (lab) server on `node230.labs.vu.nl`
 
-This tutorial requires you to have followed (Connecting-to-our-server-behind-a-firewall.md)[the keyless access to
-node230 tutorial] for all commands to work like described here.
+This tutorial requires you to have followed [Connecting-to-our-server-behind-a-firewall.md](the keyless access to
+node230 tutorial) for all commands to work like described here.
 
 1.  Connect to node230.labs.vu.nl
 
