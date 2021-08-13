@@ -14,5 +14,9 @@ Many packages we use were written by collaborators or ourselves. These are usual
 ### Here's what to do. 
 1. Clone the packages from GitHub into a specific folder: I use `~/projects/`, which contains a whole bunch of packages: my own repos for different projects, but also packages such as `pycortex` and `prfpy` that I use intensively and want to sometimes change the code of to improve/tweak things. These you want to keep in the `~/projects/` folder, and create separate git branches whenever you edit these packages for some purpose. 
 2. Activate your conda environment (`conda activate myenv`), and go to the repo folder (`cd ~/projects/prfpy`). Now, "install" the package into the environment by `pip install -e .`, or `python setup.py develop`, which installs the package into the env using symlinks instead of hard copies. 
-3. Now, changing the code in the repo will change the code that's used in your environment. It helps to set your Jupyter notebook kernels to auto reload by prefacing your notebooks with a cell containing ```%load_ext autoreload
-%autoreload 2```
+3. Now, changing the code in the repo will change the code that's used in your environment. It helps to set your Jupyter notebook kernels to auto reload by prefacing your notebooks with a cell containing 
+```
+%load_ext autoreload
+%autoreload 2
+```
+as this will re-load all packages imported in the notebook on execution of each cell. This means you can edit code in an editor and use the changes immediately. 
