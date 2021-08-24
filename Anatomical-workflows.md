@@ -22,7 +22,7 @@ With `-s` you can specify where your SPM installation is, the following three ar
 
 So, let's say my SPM is installed in `/usr/bin/MATLAB/toolbox/spm`, I can do:
 
-`call_spmmask /usr/bin/MATLAB/toolbox/spm inv2.nii.gz mask.nii.gz y`
+`call_spmmask -s /usr/bin/MATLAB/toolbox/spm inv2.nii.gz mask.nii.gz y`
 
 This will give me a nice brain mask as depicted in the 3rd image from the left above. Now that we have a brain mask, we can use a trick from Gilles to mask out the noise in the initial image. For this, we do:
 
