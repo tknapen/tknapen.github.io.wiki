@@ -51,4 +51,10 @@ There you have it, my (maybe overcomplicated) way of getting rid of the noise in
 Now that we have removed the noise outside of the brain, we can help our beloved software packages even more by removing noise _inside_ the brain. The idea behind this is that you de-blur the border between gray and white matter. You attempt to sharpen these borders, making the segmentations more crisp. I feel this works pretty good in general, although there is sometimes a tendency of CAT12 to underestimate the gray matter values in the regions most of us are working on/interest in: the occipital area. Keep an eye on this if you use this method. Alright, what do we need for this. 
 
 * CAT12 (ideally version `r1113`, different versions yield different results; contact `j.heij@spinozacentre.nl` for this particular version): to be installed in `spm12/toolbox`. 
-* [call_cat12](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/call_cat12)
+* [call_cat12](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/call_cat12): this script has a similar call to `call_spmmask`, also having an `-s` flag for the SPM-directory (by default, the script will read a `SPM_PATH` variable, so you can also set that and omit the `-s` flag). Additionally, it requires the input image, and the directory to put the output in. A typical call would look like this: 
+
+`call_cat12 -s /path/to/spm t1w.nii.gz /derivatives/cat12/sub-001`.
+
+Voilá, your image should look nicer and ready to go for fMRIprep/FreeSurfer. If you're really hardcore, you can continue to the next section to segment the sagittal sinus with ITK-Snap.
+
+## Getting rid of the sagittal sinus
