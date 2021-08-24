@@ -1,6 +1,6 @@
 # Tips and tricks to maximize anatomy data
 
-## Getting rid of noise induced by pymp2rage
+## Getting rid of noise _around_ your image
 
 ![plot](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/remove_noise_pymp2rage.png)
 
@@ -43,3 +43,5 @@ This thing is encompassed in [call_rmbackground](https://github.com/tknapen/tkna
 `call_rmbackground -t t1w.nii.gz -m mask.nii.gz -i inv2.nii.gz -o t1w_denoised.nii.gz`
 
 There you have it, my (maybe overcomplicated) way of getting rid of the noise induced by pymp2rage. 
+
+## Getting rid of noise _in_ your image
