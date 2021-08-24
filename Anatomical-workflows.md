@@ -38,4 +38,8 @@ new_t1w = image.math_img('t1w * t1w_mask * np.mean(inv2[t1w_mask == 1]/np.max(in
 new_t1w.to_filename(output)
 ```
 
-This thing is encompassed in [call_rmbackground](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/call_rmbackground)
+This thing is encompassed in [call_rmbackground](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/call_rmbackground). The call for this script is as follows:
+
+`call_rmbackground -t t1w.nii.gz -m mask.nii.gz -i inv2.nii.gz -o t1w_denoised.nii.gz`
+
+There you have it, my (maybe overcomplicated) way of getting rid of the noise induced by pymp2rage. 
