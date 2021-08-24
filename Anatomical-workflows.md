@@ -46,4 +46,9 @@ There you have it, my (maybe overcomplicated) way of getting rid of the noise in
 
 ## Getting rid of noise _in_ your image
 
-![Alt Text](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/cat12_mp2rage.gif)
+![Alt Text](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/cat12_mp2rage.gif)
+
+Now that we have removed the noise outside of the brain, we can help our beloved software packages even more by removing noise _inside_ the brain. The idea behind this is that you de-blur the border between gray and white matter. You attempt to sharpen these borders, making the segmentations more crisp. I feel this works pretty good in general, although there is sometimes a tendency of CAT12 to underestimate the gray matter values in the regions most of us are working on/interest in: the occipital area. Keep an eye on this if you use this method. Alright, what do we need for this. 
+
+* CAT12 (ideally version `r1113`, different versions yield different results; contact `j.heij@spinozacentre.nl` for this particular version): to be installed in `spm12/toolbox`. 
+* [call_cat12](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/call_cat12)
