@@ -8,4 +8,34 @@ Software packages such as FreeSurfer/BET/CAT12 are extremely sensitive to anythi
 
 I've drawn inspiration from two sources: Gilles de Hollander's structural preprocessing and Matthan Caan's brain mask from second inversion image. First, we want to create a brain mask. The problem is, all software packages capable of doing this will fail, because of the noise. Luckily, Matthan implemented exactly the thing we need for his MP2RAGE-ME stuff: we create a brain mask from the second inversion image using SPM. For this, we need the following:
 
-* [spmBrainMaskJob.m](https://github.com/tknapen/tknapen.github.io/wiki/Connecting-to-our-server-behind-a-firewall)
+* [spmBrainMaskJob.m](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/spmBrainMask.m)
+* [spmBrainMask_job.m](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/spmBrainMask_job.m)
+* [spmBrainMask_spm12_job.m](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/spmBrainMask_spm12_job.m)
+* [myGRE_BrainMask.m](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/myGRE_BrainMask.m)
+* [call_spmmask](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/call_spmmask)
+
+Put all the matlab-scripts in some directory and adjust line 94 in `call_spmmask` accordingly. This allows us to make the following call:
+
+`call_spmmask <-s path to spm> <INV2.nii.gz> <mask.nii.gz> <delete temporary files [y|n]>`
+
+With `-s` you can specify where your SPM installation is, the following three arguments are positional arguments consisting of your input image (the second inversion image), the output image (your mask), and a 'y' or 'n' whether you'd like to remove the temporary files (default is yes).
+
+So, let's say my SPM is installed in `/usr/bin/MATLAB/toolbox/spm`, I can do:
+
+`call_spmmask /usr/bin/MATLAB/toolbox/spm inv2.nii.gz mask.nii.gz y`
+
+This will give me a nice brain mask as depicted in the 3rd image from the left above. Now that we have a brain mask, we can use a trick from Gilles to mask out the noise in the initial image. For this, we do:
+
+```
+mask = image.math_img('(t1w_mask > 0)', t1w_mask=mask)
+
+new_t1w = image.math_img('t1w * t1w_mask * np.mean(inv2[t1w_mask == 1]/np.max(inv2))'
+                            '+ t1w * inv2/np.max(inv2) * (1-t1w_mask)',
+                            t1w=t1w_fn,
+                            t1w_mask=mask,
+                            inv2=inv2)
+
+new_t1w.to_filename(output)
+```
+
+This thing is encompassed in [call_rmbackground](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/call_rmbackground)
