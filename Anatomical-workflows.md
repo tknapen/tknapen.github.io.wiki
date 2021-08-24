@@ -45,3 +45,5 @@ This thing is encompassed in [call_rmbackground](https://github.com/tknapen/tkna
 There you have it, my (maybe overcomplicated) way of getting rid of the noise induced by pymp2rage. 
 
 ## Getting rid of noise _in_ your image
+
+![Alt Text](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/cat12_mp2rage.gif)
