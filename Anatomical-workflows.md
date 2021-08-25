@@ -94,6 +94,75 @@ fMRIprep internally warps your FreeSurfer segmentations to 'native' space (i.e.,
 
 The neat this is that Nighres can also deal with the LPI format, so storing your image from the scanner directly to LPI saves you a world of trouble with interpolating/resampling across different spaces.
 
+One final note on Pycortex: when Pycortex imports FreeSurfer anatomies to its database, it introduces a shift in RAS coordinates (see [here](https://gallantlab.github.io/pycortex/_modules/cortex/freesurfer.html)):
+
+```
+# Freesurfer uses FOV/2 for center, let's set the surfaces to use the
+# magnet isocenter
+trans = nibabel.load(out).get_affine()[:3, -1]
+surfmove = trans - np.sign(trans) * [128, 128, 128]
+
+from . import formats
+for fsname, name in [(whitematter_surf, "wm"), ('pial', "pia"), ('inflated', "inflated")]:
+    for hemi in ("lh", "rh"):
+        pts, polys, _ = get_surf(fs_subject, hemi, fsname, freesurfer_subject_dir=freesurfer_subject_dir)
+        fname = str(surfs.format(subj=cx_subject, name=name, hemi=hemi))
+        formats.write_gii(fname, pts=pts + surfmove, polys=polys)
+
+```
+
+This can be quite confusing when you want to translate coordinates between pycortex, FreeSurfer, and native space. The function below does the opposite of the function above, calculating and returning the offset induced by Pycortex:
+
+```
+def get_ctxsurfmove(subj):
+
+    """
+get_ctxsurfmove
+
+Following cortex.freesurfer module: "Freesurfer uses FOV/2 for center, let's set the surfaces to use the magnet isocenter",
+where it adds an offset of [128, 128, 128]*the affine of the files in the 'anatomicals'-folder.
+
+This short function fetches the offset added given a subject name, assuming a correct specification of the cortex-directory
+as defined by 'database.default_filestore, cx_subject'
+
+Usage:
+
+offset = get_ctxsurfmove("sub-001")
+
+    """
+
+    import cortex
+    import nibabel as nb
+    import numpy as np
+    import os
+    opj = os.path.join
+
+    anat = opj(cortex.database.default_filestore, subj, 'anatomicals', 'raw.nii.gz')
+    if not os.path.exists(anat):
+        raise FileNotFoundError(f'Could not find {anat}')
+
+    trans = nb.load(anat).affine[:3, -1]
+    surfmove = trans - np.sign(trans) * [128, 128, 128]
+
+    return surfmove
+
+```
+
+You can then use the snippet below to warp `infile` (in FreeSurfer convention) to the surface of Pycortex (`outfile`) given a `subject` (this should be the name of the subject in the Pycortex-database directory):
+
+```
+# get the surfmove offset from pycortex
+offset_t = np.eye(4)
+offset_t[:3,-1] = get_ctxsurfmove(subject)
+
+# apply matrix to input affine
+in_img = nb.load(infile)
+new_aff = offset_t@in_img.affine
+nb.Nifti1Image(in_img.get_fdata(), affine=new_aff).to_filename(outfile)
+```
+
+Okay, final final note: above you see we dot the transformation matrix with the affine matrix of the input file. This ONLY works this way if the dimensions of the data remain the same. The dot-product method does not correct for voxel sizes or something. So if you're warping points/images from one space to another where the dimensions change, please use `antsApplyTransforms`, `flirt`, or some other warping function that _does_ account for this! 
+
 ## Getting rid of noise _around_ your image
 
 ![plot](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/remove_noise_pymp2rage.png)
