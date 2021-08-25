@@ -1,5 +1,99 @@
 # Tips and tricks to maximize anatomy data
 
+## Coordinate systems across software packages
+
+![plot](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/headers.png)
+
+A lot of wise words have been written about coordinate systems (see e.g., [nibabel's version](https://nipy.org/nibabel/coordinate_systems.html), or [FreeSurfer's version](https://surfer.nmr.mgh.harvard.edu/fswiki/FsAnat-to-NativeAnat)). This section is mainly concerned with the practicalities and usage across different software packages. Before continuing, please familiarize yourself with the different axes/coordinate representations.
+
+The most important distinction in coordinate systems is whether a system is `neurological` or `radiological`. In the neurological system, the image is as it is: what is depicted on the right represents the right hemisphere and vice versa. The radiological system, however, flips the right/left axis, such that what is depicted on the right represents the left hemisphere, and vice versa. The latter is used most often in neuroimaging software packages. When you type `fslhd <image.nii.gz>` you can see how the axes are represented (see image above). As you can see from the image, all software packages use a different coordinate system, changing the order of your data with every step. This can be tricky if you want to use the output from a particular software package on an image obtained with a different software package. Of course, you can resample everytime, but I feel it's more prone to errors.
+
+So Philips uses AIL, fMRIprep LPI, FreeSurfer RSP, and MNI RPI. You can't really control these software packages, unfortunately. FreeSurfer is always going to use its own coordinate system, and so will fMRIprep. But you can help the crosstalk between these packages. For instance, if you store your image in the LPI (RAS+) convention according to nibabel, fMRIprep will use your image as is (internally, it performs a check whether your image is in the 'correct' convention; doing so already ensures that fMRIprep leaves your input image untouched). So, this synchronizes the affines of fMRIprep output and your input image, meaning you can use masks obtained from fMRIprep on your input image. Now for FreeSurfer, generally this is run by fMRIprep itself. FreeSurfer will store your input image as `rawavg.mgz`. This means that if your image is stored as LPI, so will rawavg.mgz once you convert it back to nii.gz. Though FreeSurfer will still use its isotropic RSP-convention, conversion between FreeSurfer, fMRIprep, and input image will be more straightforward, dropping several interpolation/resample steps. 
+
+The most reliable way to convert your image to LPI (RAS+) is by using the same function that fMRIprep uses internally; `nibabel.as_closest_canonical`, wrapped in this function:
+
+```
+def reorient_img(img, code="RAS", out=None, qform="orig"):
+    """
+reorient_img
+
+python wrapper for fslswapdim to reorient an input image given an orientation code.
+Valid options are: RAS, AIL for now. You can also specify "nb" as code, which re-
+orients the input image to nibabel's RAS+ convention.
+
+If no output name is given, it will overwrite the input image.
+
+Args:
+    img     : str
+            nifti-image to be reoriented
+
+    code    : str
+            code for new orientation
+
+    out     : str
+            string to output nifti image
+
+    qform   : str|int
+            set qform code to original (str 'orig' = default) or a specified in-
+            teger
+
+Usage
+    reorient_img("input.nii.gz", code="RAS", out="output.nii.gz")
+    reorient_img("input.nii.gz", code="AIL", qform=1)
+    reorient_img("input.nii.gz", code="AIL", qform='orig')
+
+    """
+
+    import os
+    import nibabel as nb
+    import numpy as np
+
+    if out != None:
+        new = out
+    else:
+        new = img
+
+    if code.upper() != "NB":
+
+        try:
+            os.environ['FSLDIR']
+        except:
+            raise OSError(
+                f'Could not find FSLDIR variable. Are we on a linux system with FSL?')
+
+        pairs = {"L": "LR", "R": "RL", "A": "AP",
+                 "P": "PA", "S": "SI", "I": "IS"}
+        orient = "{} {} {}".format(
+            pairs[code[0].upper()], pairs[code[1].upper()], pairs[code[2].upper()])
+        cmd_txt = "fslswapdim {} {} {}".format(img, orient, new)
+        os.system(cmd_txt)
+
+    elif code.upper() == "NB":
+        # use nibabel's RAS
+        img_nb = nb.load(img)
+        img_hdr = img_nb.header
+
+        if qform == "orig":
+            qform = img_hdr['qform_code']
+
+        ras = nb.as_closest_canonical(img_nb)
+        if qform != 0:
+            ras.header['qform_code'] = np.array([qform], dtype=np.int16)
+        else:
+            # set to 1 if original qform code = 0
+            ras.header['qform_code'] = np.array([1], dtype=np.int16)
+
+        ras.to_filename(new)
+    else:
+        raise ValueError(f"Code '{code}' not yet implemented")
+```
+
+fMRIprep internally warps your FreeSurfer segmentations to 'native' space (i.e., the input fMRIprep got), which means that if you converted the input image from AIL to LPI, you can now directly use these segmentations on the input image (but check [freesurfer conversions](https://surfer.nmr.mgh.harvard.edu/fswiki/FsAnat-to-NativeAnat) for more details). This could be useful if you're trying to combine segmentations from CAT12, fMRIprep, FreeSurfer, with manual segmentations performed on the input image. It's important here that all affines are the same!
+
+![plot](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/combine_segmentations.png)
+
+The neat this is that Nighres can also deal with the LPI format, so storing your image from the scanner directly to LPI saves you a world of trouble with interpolating/resampling across different spaces.
+
 ## Getting rid of noise _around_ your image
 
 ![plot](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/remove_noise_pymp2rage.png)
