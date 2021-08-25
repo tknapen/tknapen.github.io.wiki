@@ -221,3 +221,5 @@ Now that we have removed the noise outside of the brain, we can help our beloved
 Voilá, your image should look nicer and ready to go for fMRIprep/FreeSurfer. If you're really hardcore, you can continue to the next section to segment the sagittal sinus with ITK-Snap.
 
 ## Getting rid of the sagittal sinus
+
+ToDo..
