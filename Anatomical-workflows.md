@@ -12,7 +12,7 @@ So Philips uses AIL, fMRIprep LPI, FreeSurfer RSP, and MNI RPI. You can't really
 
 The most reliable way to convert your image to LPI (RAS+) is by using the same function that fMRIprep uses internally; `nibabel.as_closest_canonical`, wrapped in this function:
 
-```
+```python
 def reorient_img(img, code="RAS", out=None, qform="orig"):
     """
 reorient_img
@@ -96,7 +96,7 @@ The neat this is that Nighres can also deal with the LPI format, so storing your
 
 One final note on Pycortex: when Pycortex imports FreeSurfer anatomies to its database, it introduces a shift in RAS coordinates (see [here](https://gallantlab.github.io/pycortex/_modules/cortex/freesurfer.html)):
 
-```
+```python
 # Freesurfer uses FOV/2 for center, let's set the surfaces to use the
 # magnet isocenter
 trans = nibabel.load(out).get_affine()[:3, -1]
@@ -113,7 +113,7 @@ for fsname, name in [(whitematter_surf, "wm"), ('pial', "pia"), ('inflated', "in
 
 This can be quite confusing when you want to translate coordinates between pycortex, FreeSurfer, and native space. The function below does the opposite of the function above, calculating and returning the offset induced by Pycortex:
 
-```
+```python
 def get_ctxsurfmove(subj):
 
     """
@@ -150,7 +150,7 @@ offset = get_ctxsurfmove("sub-001")
 
 You can then use the snippet below to warp `infile` (in FreeSurfer convention) to the surface of Pycortex (`outfile`) given a `subject` (this should be the name of the subject in the Pycortex-database directory):
 
-```
+```python
 # get the surfmove offset from pycortex
 offset_t = np.eye(4)
 offset_t[:3,-1] = get_ctxsurfmove(subject)
@@ -189,7 +189,7 @@ So, let's say my SPM is installed in `/usr/bin/MATLAB/toolbox/spm`, I can do:
 
 This will give me a nice brain mask as depicted in the 3rd image from the left above. Now that we have a brain mask, we can use a trick from Gilles to mask out the noise in the initial image. For this, we do:
 
-```
+```python
 mask = image.math_img('(t1w_mask > 0)', t1w_mask=mask)
 
 new_t1w = image.math_img('t1w * t1w_mask * np.mean(inv2[t1w_mask == 1]/np.max(inv2))'
