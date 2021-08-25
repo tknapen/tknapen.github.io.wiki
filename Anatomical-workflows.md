@@ -1,5 +1,15 @@
 # Tips and tricks to maximize anatomy data
 
+Welcome to this page om maximizing the results from your anatomical data! Below I've highlighted a few common problems, and provide alternatives/solutions to optimize your anatomical pipeline. I've also included an image representing my own pipeline, which is embedded in my repository that is still private. Should you be interested in setting this up, please let Tomas Knapen know so we can add you to this repository. For now, I've added example code/scripts that should get you going.
+
+Have fun!
+
+## My pipeline
+
+![plot](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/my_pipeline.png)
+
+I use a whole host of software packages similar to Gilles de Hollander's pipeline described [here](https://www.sciencedirect.com/science/article/pii/S105381192031168X?via%3Dihub). Below I've highlighted some steps. If any of the steps would be of interest to you, don't hesitate to contact me (j.heij@spinozacentre.nl). Beware though, all of this is pretty much still work-in-progress, and we're trying to make it better with every step. 
+
 ## Coordinate systems across software packages
 
 ![plot](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/headers.png)
