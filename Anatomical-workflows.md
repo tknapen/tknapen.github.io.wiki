@@ -4,7 +4,7 @@ Welcome to this page om maximizing the results from your anatomical data! Below 
 
 Have fun!
 
-## Conversion software and phase data
+## Conversion software and phase data for NORDIC
 
 One up and coming noise removal strategy is NORDIC. Here, the phase data is used to remove signal components that represent predominantly noise. I'm not too familiar with the specifications, but I do know that it increases tSNR by +25% without affecting pRF-estimates (I'm in the process of quantifying this more in detail). One problem is, however, that `dcm2niix` does not handle this phase data too well every time. It happens that it output segments of your EPI timecourse; chunks of the timeseries. This problem can be solved by reverting to an older version of `dcm2niix`, available on the Spinoza server in `/packages/mricrogl/20190902/Resources/dcm2niix`. This outputs the phase and magnitude images accordingly.
 
