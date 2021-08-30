@@ -49,3 +49,5 @@ This makes it relatively easy to switch between anatomical and functional workfl
 --cifti-outputs 170k \
 ```
 This will give you the data in fsnative (subject's FreeSurfer), fsaverage (average FS), FSL 1mm (MNI152NLin6Asym), and HCP 170k cifti.
+
+I also use a [config](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/fmriprep_config.json) file, to only use the anatomical scan from the first session. If you don't specify this, and you have multiple sessions with anatomical scans, it will average these images and use that as template. This might mess with your alignment later on. I suspect we won't run into this problem too much, given that we already use each other's anatomies wherever possible. But still, it's good to know.
