@@ -20,21 +20,21 @@ This is a guide to making flattened cortical surfaces using pycortex and blender
 A lot of what we do with fMRI amounts to 'mapping' the brain. When we think of *maps*, we naturally think of something like a 2 dimensional map of the world, which is a convenient and intuitive way of representing spatial information. Despite what some people will tell you, the world isn't *actually* flat, but it is convenient to us to represent it this way, because we can we can see the whole thing without needing multiple viewpoints.
 
 ![A map of the world](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/world_map.png)
-\
+
 
 However, even though we are also in the cartography business, our traditional way of viewing fMRI data is quite drastically different from this way that we prefer to view maps.  
 
 Here, we see a typical representation of 3 dimensional volumetric data:
 
 ![Typical fMRI data in volumetric format](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/volume.png)
-\
+
 
 This representation is clearly limited by the fact that we can only see small portions of the available data without scrolling through the various slices.  Moreover, because the brain consists of sulci and gyri, regions that are contiguous can appear as disconnected. This is therefore an inefficient way of representing most forms of cortical data. It's kind of like writing a paper on the layout of the world and plotting multiple different angles of a 3D globe, rather than just plotting the 2D map.
 
 One solution to this, which is facilitated by freesurfer and related software, is to instead create a model of the cortical surface, using a triangular mesh representation - as shown in this figure:
 
 ![A cortical surface mesh](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/surface.png)
-\
+
 
 Subsequently, the functional data can be sampled at a point normal to the each one of the vertices (which are the intersections of the triangles). This allows us to view our data on the surface of the cortex.
 
@@ -43,14 +43,14 @@ A problem still remains though, in that it is still hard to visualize informatio
 However, since a surface model now exists for the cortex, it is possible to visualize the cortex in any number of arbitrary configurations. For instance, the surface can be inflated, so that information buried in the sulci now becomes more visible.
 
 ![Data on an inflated surface](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/inflated.png)
-\
+
 
 There are still lingering problems, because ultimately, we still require multiple multiple views of the surface to see all of the data.
 
 Finally then, what we can do is cut our surface and unfold it. Here, we have a way of viewing our data as a 2 dimensional map that is analogous to our 2D world map atlas and it probably the most efficient way of visualising cortical data. In a configuration like this, we can view a full dataset from one viewpoint.  No more fiddling around with different slices and different viewing angles.
 
 ![Cutting a surface to create a flatmap](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/cutting.png)
-\
+
 
 ## Why blender + pycortex?
 <a id='why_pybl'></a>
@@ -147,41 +147,41 @@ The final argument is the data we just prepared.
 1. When this function is called, a blender window will open. You should see your chosen hemisphere in the main window (see below). Note that the name of the file is consistent with the name you assigned to the cut_surface call.
 
 ![The initial blender window](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/initial_blend.png)
-\
+
 
 2. You can navigate around by moving the mouse trackpad, which will rotate the camera. You can do this in combination with shift/ control to translate/ zoom the camera.
 
 3. To toggle your data, we first need to change the 'viewport shading' parameter positioned at the bottom of the screen to 'texture'. When we do so, we see that curvature information is shown.
 
 ![Changing the viewport shading](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/viewport.png)
-\
+
 
 4. Now, we can cycle through different data by first clicking on the 'data' tab and then selecting from the list of available vertex color schemes.
 
 ![Switching the data](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/switch_data.png)
-\
+
 
 ### Step 4: Other preparations
 
 1. In the panel that runs along the bottom of the main window you will see that the default is *object mode*. Use the dropdown to change this to *Edit mode*
 
 ![Switching to edit mode](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/edit_but.png)
-\
+
 
 2. You will notice that the representation of the surface has changed so that all vertices appear in an orange color.
 
 ![All vertices are initially selected](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/edit_mode.png)
-\
+
 
 3. This means that blender appears to select all vertices by default. Therefore, we need to use *select-deselect all* in the bottom panel.
 
 ![Deselecting vertices](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/Deselect.png)
-\
+
 
 4. The consequence is that we no longer see that all of the hemisphere is highlighted.
 
 ![Vertices are deselected](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/deselect_N2.png)
-\
+
 
 ### Step 5: Make 5 relaxation cuts.
 
@@ -190,27 +190,27 @@ The final argument is the data we just prepared.
 2. The way the cuts are made in blender is as follows: Firstly, *right click* on a start vertex. This should make that vertex appear as orange. We next *right click* on an end vertex whilst holding the control key. This will draw a path between the start and end point. You can do this as incrementally as you like, defining many end points via *control+right click* to an eventual destination.
 
 ![Making an initial cut](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/initial_cut.png)
-\
+
 
 3. We can modify the way in which this path is created via the various options in the bottom left panel.
 
 ![Options](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/options.png)
-\
+
 
 4. We can then mark this as a 'seam' by pressing *control+E* and selecting the relevant option.
 
 ![Marking a seam](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/mark_seam.png)
-\
+
 
 5. When we start to make the next cut, note that the previous line is now in red - indicating that it has been designated as a seam. These red lines are not very easy to see, so you may want to switch back to curvature data to make them appear more salient.
 
 ![A seam is designated in red](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/red_seam.png)
-\
+
 
 6. We continue this process until all relaxtion cuts have been made.
 
 ![All 5 relaxation cuts](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/all_cuts.png)
-\
+
 
 ### Step 6: Take out the medial wall.
 
@@ -221,14 +221,14 @@ The final argument is the data we just prepared.
 2. Next go to *select - select loop inner region*  The filled selection will appear in orange.
 
 ![Making a filled selection on the medial wall](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/filled_selection.png)
-\
+
 
 3. You can then go to *Transform - delete - only edges and faces*. Selecting any other deletion option will make things go horribly wrong.
 
 4. The medial wall now disappears.
 
 ![A medial wall cavity](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/medial_deletion.png)
-\
+
 
 5. Go to *file-save*
 
@@ -239,7 +239,7 @@ The final argument is the data we just prepared.
 1. You should now be prompted with a message to inform you that freesurfer will now perform flattening. Type yes. This will take a while, as indicated by the message.
 
 ![Message](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/message.png)
-\
+
 
 2. Repeat this entire process from Step 2, but specifying 'rh' instead of 'lh' in the call to cut_surface to do the right hemisphere.
 
