@@ -182,6 +182,8 @@ The final argument is the data we just prepared.
 
 ![Vertices are deselected](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/deselect_N2.png)
 
+5. To toggle between inflated and smoothwm views click this button:
+![Inflated view](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_blender/inflated_view.png)
 
 ### Step 5: Make 5 relaxation cuts.
 
