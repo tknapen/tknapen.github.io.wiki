@@ -1,5 +1,7 @@
 # How to connect to node230.labs.vu.nl from your local machine
 
+To understand some of the background of what's going on here, please consult a few general-purpose tutorials, such as [this one](https://linuxize.com/post/how-to-setup-passwordless-ssh-login/), or [this one](https://linuxconfig.org/passwordless-ssh). Best to understand what you're doing :)
+
 ## Set-up keyless access to `aeneas.labs.vu.nl`
 
 Because the server `node230.labs.vu.nl` is protected against access from
