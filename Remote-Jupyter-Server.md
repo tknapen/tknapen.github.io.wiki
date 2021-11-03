@@ -16,7 +16,7 @@ This tutorial requires you to have followed [the tutorial to create keyless acce
 4.  Set up an anaconda environment in which to run your analyses. The documentation for working with environments is [here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html).
     We're using the full intel python stack here, to avoid having to install a lot of dependencies.
 
-    - `conda env create -n myanalysis python=3.8 intelpython3_full`
+    - `conda create -n myanalysis python=3.8 intelpython3_full`
 
     Depending on your project, you'll also have to install a bunch of dependencies such as `nilearn, nibabel, cifti` using `conda install`. For projects closer to home (the lab's projects or those of collaborators, for instance), download/clone and `pip install -e _package_`
 
