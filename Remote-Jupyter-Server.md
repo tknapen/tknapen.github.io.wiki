@@ -34,7 +34,7 @@ This tutorial requires you to have followed [the tutorial to create keyless acce
 
     Enter the following, and save. It could be that you have zsh instead of bash, in which case you'll need to change `~/.zshrc` instead.
 
-    `alias start_jupyter 'jupyter notebook --ip=0.0.0.0 --port=XXXX --no-browser'`
+    `alias start_jupyter='jupyter notebook --ip=0.0.0.0 --port=XXXX --no-browser'`
 
     ***NOTE:*** if you run this alias in a normal ssh terminal, it will be killed when you log out or the connection is dropped. It's therefore easiest (or most robust) to run this inside a virtual terminal that continues to run when you log out. Use `tmux` for this. Briefly, you start a new virtual terminal by just saying `tmux`, after which you can run any command and exit while leaving this running by pressing `ctrl-b ctrl-d`. Regaining access by attaching back to some target session goes by saying `tmux -a -t 0`, where the target session's ID is 0 (a number which will increment with adding running virtual terminals). You can find more information on how to use `tmux` [here](https://tmuxcheatsheet.com).
 
