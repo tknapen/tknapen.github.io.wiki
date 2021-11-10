@@ -38,7 +38,7 @@ But, when you randomly draw shapes on a surface, they will either have gaps or o
 
 10.  Now press Path - Union to select these invaded roi paths. A new path will be created that encompasses all of them you just selected. 
 
-![](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_inkscape/image5.png)
+![](https://github.com/tknapen/tknapen.github.io/blob/master/img/wiki/pycortex_inkscape/image10.png)
 
 11.  Now select the path you just drew for the new ROI and this new, unified path you just created. 
 
