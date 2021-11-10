@@ -1,6 +1,6 @@
 # Drawing ROIs in Inkscape
 
-- original tutorial and figures by Nick Hedger (![N-HEDGER](https://github.com/N-HEDGER))
+- original tutorial and figures by Nick Hedger ([N-HEDGER](https://github.com/N-HEDGER))
 
 Pycortex uses an svg file of the cerebral cortex flatmap. On that 2D surface you can easily draw ROIs as SVG paths, without having to draw in 3D, which requires all sorts of specialized programs. These 2D SVG ROIs are also easily rendered in 3D in the pycortex webviewer interface. 
 
@@ -29,9 +29,9 @@ But, when you randomly draw shapes on a surface, they will either have gaps or o
 
 6. Repeat 1-3 for the other hemisphere, if necessary.
 
-7. For these invaded layers, right click on them in the layers panel and select ‘duplicate current layer’ (in my case, this creates STSda_copy and STSdp_copy). Then raise all these new, duplicated layers to the top.
+7. For these invaded layers, right click on them in the layers panel and select ‘duplicate current layer’ (in my case, this creates **STSda_copy** and **STSdp_copy**). Then raise all these new, duplicated layers to the top.
 
-8. Also create a duplicate of the current layer in which you drew the new ROI (in my case this will create STSva_copy). Leave this in its default position.
+8. Also create a duplicate of the current layer in which you drew the new ROI (in my case this will create **STSva_copy**). Leave this in its default position.
 
 9. Now use the ‘select and transform objects’ tool to select all of the invaded layers. Hold shift to select multiple. 
 
