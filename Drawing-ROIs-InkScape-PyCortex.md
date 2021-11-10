@@ -1,5 +1,3 @@
-# Drawing ROIs in Inkscape
-
 - original tutorial and figures by Nick Hedger ([N-HEDGER](https://github.com/N-HEDGER))
 
 Pycortex uses an svg file of the cerebral cortex flatmap. On that 2D surface you can easily draw ROIs as SVG paths, without having to draw in 3D, which requires all sorts of specialized programs. These 2D SVG ROIs are also easily rendered in 3D in the pycortex webviewer interface. 
