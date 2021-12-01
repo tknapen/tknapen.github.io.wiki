@@ -1,5 +1,9 @@
 This page is in continuation with the [anatomical workflow](https://github.com/tknapen/tknapen.github.io/wiki/Anatomical-workflows)'s page and seeks to provide an overview of the option you have for processing your functional data. The general idea is that we set up a sort of database sharing our data consisting predominantly of high-resolution (segmented) anatomical and functional data (at least pRF-mapping). This page is an attempt to streamline the way we process our data so we can easily share without questioning prior processing steps.
 
+# Conversion software and phase data for NORDIC
+
+One up and coming noise removal strategy is NORDIC. Here, the phase data is used to remove signal components that represent predominantly noise. I'm not too familiar with the specifications, but I do know that it increases tSNR by +25% without affecting pRF-estimates (I'm in the process of quantifying this more in detail). One problem is, however, that `dcm2niix` does not handle this phase data too well every time. It happens that it output segments of your EPI timecourse; chunks of the timeseries. This problem can be solved by reverting to an older version of `dcm2niix`, available on the Spinoza server in `/packages/mricrogl/20190902/Resources/dcm2niix`. This outputs the phase and magnitude images accordingly.
+
 # Life after anatomical processing
 
 One super important development in reproducible fMRI-analyses has been the advent of fMRIprep. A lot has been written about it already, but I think we can all agree it's pretty awesome. Instead of praising it more, I'll share my experiences, code, and tips to get the maximum out of it. 
