@@ -1,10 +1,16 @@
 This page is in continuation with the [anatomical workflow](https://github.com/tknapen/tknapen.github.io/wiki/Anatomical-workflows)'s page and seeks to provide an overview of the option you have for processing your functional data. The general idea is that we set up a sort of database sharing our data consisting predominantly of high-resolution (segmented) anatomical and functional data (at least pRF-mapping). This page is an attempt to streamline the way we process our data so we can easily share without questioning prior processing steps.
 
-# Conversion software and phase data for NORDIC
-
-One up and coming noise removal strategy is NORDIC. Here, the phase data is used to remove signal components that represent predominantly noise. I'm not too familiar with the specifications, but I do know that it increases tSNR by +25% without affecting pRF-estimates (I'm in the process of quantifying this more in detail). One problem is, however, that `dcm2niix` does not handle this phase data too well every time. It happens that it output segments of your EPI timecourse; chunks of the timeseries. This problem can be solved by reverting to an older version of `dcm2niix`, available on the Spinoza server in `/packages/mricrogl/20190902/Resources/dcm2niix`. This outputs the phase and magnitude images accordingly.
-
 # Life after anatomical processing
+
+## Problems with conversion
+
+The package `dcm2niix` is a powerful tool to convert your raw files into nifti files. However, there are instances where this conversion might fail. An example is incomplete reconstruction at the scanner or that your data is split into multiple chunks. As of now, I know of those possible solutions:
+
+1) Incomplete reconstruction: you can get around this by using the `r2a_gui` conversion method. Mind you, if your scan is aborted during a crucial part of the acquisition, the scan cannot be used. This software is also not as user-friendly as `dcm2niix`, but does the job.
+
+2) Chunked output: One up and coming noise removal strategy is NORDIC. Here, the phase data is used to remove signal components that represent predominantly noise. I'm not too familiar with the specifications, but I do know that it increases tSNR by +25% without affecting pRF-estimates (I'm in the process of quantifying this more in detail). One problem is, however, that `dcm2niix` does not handle this phase data too well every time. It happens that it output segments of your EPI timecourse; chunks of the timeseries. This problem can be solved by reverting to an older version of `dcm2niix`, available on the Spinoza server in `/packages/mricrogl/20190902/Resources/dcm2niix`. This outputs the phase and magnitude images accordingly.
+
+## fMRIprep
 
 One super important development in reproducible fMRI-analyses has been the advent of fMRIprep. A lot has been written about it already, but I think we can all agree it's pretty awesome. Instead of praising it more, I'll share my experiences, code, and tips to get the maximum out of it. 
 
@@ -13,7 +19,7 @@ In the anatomical processing pipeline, we can iteratively run fMRIprep on the an
 Then, after your anatomies have been processed and you're happy with them, you can insert your functional data. You can do this by setting the root to the normal path, namely `/home/test/projects/my_project`, in which you have your anatomical and functional runs. But, because you've already ran your anatomical pipeline, fMRIprep will ignore the file in `/home/test/projects/my_project/sub-01/ses-1/anat` and reuse the files created with your custom input.
 
 I use [call_fmriprep](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/call_fmriprep), a bash script wrapping the call to fMRIprep. This is the usage information:
-```
+```bash
 ---------------------------------------------------------------------------------------------------
 call_fmriprep
 
