@@ -18,41 +18,7 @@ In the anatomical processing pipeline, we can iteratively run fMRIprep on the an
 
 Then, after your anatomies have been processed and you're happy with them, you can insert your functional data. You can do this by setting the root to the normal path, namely `/home/test/projects/my_project`, in which you have your anatomical and functional runs. But, because you've already ran your anatomical pipeline, fMRIprep will ignore the file in `/home/test/projects/my_project/sub-01/ses-1/anat` and reuse the files created with your custom input.
 
-I use [call_fmriprep](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/call_fmriprep), a bash script wrapping the call to fMRIprep. This is the usage information:
-```bash
----------------------------------------------------------------------------------------------------
-call_fmriprep
-
-Wrapper for the fmriprep which is either run locally or submitted to a SGE-cluster by specifying the
-last argument as 'SGE' or 'local'. Default is SGE, so if you're on the cluster you can leave it emp-
-ty. Do you want to run it locally, make sure you have all dependencies installed and specify the flag
-'local'.
-
-There's also a bunch of other things you can customize, but to keep it as simple as possible without
-making it similar to the fmriprep call itself, see arguments for customizable options
-
-Arguments:
-  -s <sub number>   number of subject's directory from which you can omit "sub-" (e.g., for "sub-001",
-                    enter "001")
-  -m <mode>         run anatomical workflow only ('anat') or run everything (leave empty). Default is
-                    'anat' to get the segmentations right
-  -r <root>         project root directory from which to run fmriprep. Default is DIR_DATA_HOME
-  -d <derivatives>  derivatives directory. Default is DIR_DATA_DERIV
-  -c <SGE|local>    if 'SGE', the script is submitted, while if 'local' is specified, the script is
-                    run locally. Takes ages, therefore 'SGE' is default
-  -i <simg>         singularity image that can be specified if -c flag is set to SGE
-  -b <binding>      binding point that can be specified if -c flag is set to SGE
-  -w <work>         working directory to store intermediate files. Default is PATH_HOME/programs/
-                    packages/fmriprep
-  -l <license>      path to freesurfer license. Make sure license is after the path specified with the
-                    -b flag (binding point) if SGE is specified!
-
-Example:
-  call_fmriprep -s 001 (simplest form, runs the entire pipeline)
-  call_fmriprep -s 001 -m anat (runs anatomical workflows only)
-
----------------------------------------------------------------------------------------------------
-``` 
+I use [call_fmriprep](https://github.com/gjheij/linescanning/blob/main/bin/call_fmriprep), a bash script wrapping the call to fMRIprep.
 This makes it relatively easy to switch between anatomical and functional workflows. In that script, the following outputs are used:
 ```bash
 --output-spaces fsnative fsaverage MNI152NLin6Asym:res-1 \
@@ -60,7 +26,7 @@ This makes it relatively easy to switch between anatomical and functional workfl
 ```
 This will give you the data in fsnative (subject's FreeSurfer), fsaverage (average FS), FSL 1mm (MNI152NLin6Asym), and HCP 170k cifti.
 
-I also use a [config](https://github.com/tknapen/tknapen.github.io/blob/master/scripts/wiki/fmriprep_config.json) file, to only use the anatomical scan from the first session. If you don't specify this, and you have multiple sessions with anatomical scans, it will average these images and use that as template. This might mess with your alignment later on. I suspect we won't run into this problem too much, given that we already use each other's anatomies wherever possible. But still, it's good to know.
+I also use a [config](https://github.com/gjheij/linescanning/blob/main/misc/fmriprep_config.json) file, to only use the anatomical scan from the first session. If you don't specify this, and you have multiple sessions with anatomical scans, it will average these images and use that as template. This might mess with your alignment later on. I suspect we won't run into this problem too much, given that we already use each other's anatomies wherever possible. But still, it's good to know.
 ```json
 {
     "t1w": {
