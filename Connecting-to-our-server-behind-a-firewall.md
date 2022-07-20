@@ -91,3 +91,18 @@ Host node230.labs.vu.nl
     - Enter the password you were given by your administrator
 
 6.  You should now be able to connect to `node230.labs.vu.nl` without needing to enter a password.
+
+## Setting up connection to node230 drives as pseudo local disks on your laptop
+
+it can be easy to have a direct link to the server's drives in your finder. This is handy for working with text files, etc. If you need to transfer larger files, don't use the finder, but use `scp` or `rsync`!
+
+- First, you need to create a bunch of folders, where you will mount the server's drives over sshfs. In the example below they are at `~/disks/rom_H`, etc. 
+- Then, install sshfs from the [macfuse website](https://osxfuse.github.io/), or using [homebrew](https://brew.sh). 
+- then, add something like the snippet below as an alias to your `~/.zshrc`, `~/.bash_profile`, or `~/.bashrc`:
+
+```bash
+alias romd="sshfs -o Ciphers=aes128-ctr -o Compression=no -o iosize=0 -p 22 $USER@$SERVER:$SERVER_HOME ~/disks/rom_H/ -o local,auto_cache,reconnect,defer_permissions,noappledouble,no_readahead,nolocalcaches,noapplexattr,volname=romulus_home &
+sshfs -o Ciphers=aes128-ctr -o Compression=no -o iosize=0 -p 22 $USER@$SERVER:/tank/shared ~/disks/rom_Sh/ -o local,auto_cache,reconnect,defer_permissions,noappledouble,no_readahead,nolocalcaches,noapplexattr,volname=romulus_shared &
+sshfs -o Ciphers=aes128-ctr -o Compression=no -o iosize=0 -p 22 $USER@$SERVER:/scratch ~/disks/rom_S/ -o local,auto_cache,reconnect,defer_permissions,noappledouble,no_readahead,nolocalcaches,noapplexattr,volname=romulus_scratch"
+```
+
