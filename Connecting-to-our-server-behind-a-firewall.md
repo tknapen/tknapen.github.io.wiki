@@ -101,8 +101,12 @@ it can be easy to have a direct link to the server's drives in your finder. This
 - then, add something like the snippet below as an alias to your `~/.zshrc`, `~/.bash_profile`, or `~/.bashrc`:
 
 ```bash
-alias romd="sshfs -o Ciphers=aes128-ctr -o Compression=no -o iosize=0 -p 22 $USER@$SERVER:$SERVER_HOME ~/disks/rom_H/ -o local,auto_cache,reconnect,defer_permissions,noappledouble,no_readahead,nolocalcaches,noapplexattr,volname=romulus_home &
-sshfs -o Ciphers=aes128-ctr -o Compression=no -o iosize=0 -p 22 $USER@$SERVER:/tank/shared ~/disks/rom_Sh/ -o local,auto_cache,reconnect,defer_permissions,noappledouble,no_readahead,nolocalcaches,noapplexattr,volname=romulus_shared &
-sshfs -o Ciphers=aes128-ctr -o Compression=no -o iosize=0 -p 22 $USER@$SERVER:/scratch ~/disks/rom_S/ -o local,auto_cache,reconnect,defer_permissions,noappledouble,no_readahead,nolocalcaches,noapplexattr,volname=romulus_scratch"
+alias romd="sshfs -o Ciphers=aes128-ctr -o Compression=no -o iosize=0 -p 22 $USER@$SERVER:$SERVER_HOME ~/disks/rom_H/ \
+-o local,auto_cache,reconnect,defer_permissions,noappledouble,no_readahead,nolocalcaches,noapplexattr,volname=romulus_home &
+sshfs -o Ciphers=aes128-ctr -o Compression=no -o iosize=0 -p 22 $USER@$SERVER:/tank/shared ~/disks/rom_Sh/ \
+-o local,auto_cache,reconnect,defer_permissions,noappledouble,no_readahead,nolocalcaches,noapplexattr,volname=romulus_shared &
+sshfs -o Ciphers=aes128-ctr -o Compression=no -o iosize=0 -p 22 $USER@$SERVER:/scratch ~/disks/rom_S/ \
+-o local,auto_cache,reconnect,defer_permissions,noappledouble,no_readahead,nolocalcaches,noapplexattr,volname=romulus_scratch"
 ```
 
+Note that if your work machine is a linux system, the options to `sshfs` will differ as some of the above ones are Mac-specific. 
