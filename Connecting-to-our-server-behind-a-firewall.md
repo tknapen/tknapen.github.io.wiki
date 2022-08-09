@@ -79,7 +79,7 @@ Host node230.labs.vu.nl
 
 3.  Exit the ssh connection with `node230.labs.vu.nl` by entering `exit`
 
-4.  Connect to `aeneas.labs.vu.nl` and create the `~/.ssh` folder to store the keys later on - this is similar to what we did for the entry point server `aeneas.labs.vu.nl`
+4.  Connect to `node230.labs.vu.nl` and create the `~/.ssh` folder to store the keys later on - this is similar to what we did for the entry point server `aeneas.labs.vu.nl`
 
     - `ssh node230.labs.vu.nl mkdir -p .ssh`
     - Enter the password you were given by your administrator
@@ -91,6 +91,8 @@ Host node230.labs.vu.nl
     - Enter the password you were given by your administrator
 
 6.  You should now be able to connect to `node230.labs.vu.nl` without needing to enter a password.
+
+    - `ssh node230.labs.vu.nl`
 
 ## Setting up connection to node230 drives as pseudo local disks on your laptop
 
