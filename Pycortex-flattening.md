@@ -96,7 +96,7 @@ We may also want to use one of the many detailed [parcellations](https://figshar
 
 In my case, I want to plot retinotopy data - meaning that this serves as a good guide for where I might want to position my cuts. For instance, I can make an occipital cut that separates the upper and lower hemifields.
 
-To prepare this data, whatever it may be, we need to leverage the ['Dataset'](https://gallantlab.github.io/generated/cortex.dataset.Dataset.html#cortex.dataset.Dataset) class. Essentially, we define the a set of [vertex](https://gallantlab.github.io/generated/cortex.dataset.Vertex.html#cortex.dataset.Vertex) objects and then package them into the Dataset. Here I make a Dataset object formed of some retinotopy data (eccentricity and polar angle).
+To prepare this data, whatever it may be, we need to leverage the ['Dataset'](https://gallantlab.github.io/pycortex/generated/cortex.dataset.Dataset.html#cortex.dataset.Dataset) class. Essentially, we define the a set of [vertex](https://gallantlab.github.io/pycortex/generated/cortex.dataset.Vertex.html#cortex.dataset.Vertex) objects and then package them into the Dataset. Here I make a Dataset object formed of some retinotopy data (eccentricity and polar angle).
 
 ```python
 import cortex # Load libraries
