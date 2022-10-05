@@ -85,7 +85,7 @@ Here is what you need to get ready, before moving to step 1:
 2. You must have installed blender. Everything here is tested using version 2.79, so you should install this [legacy version](https://www.blender.org/download/releases/2-79/).
 3. You must have freesurfer installed.
 4. You must have a freesurfer subject whose surfaces have been fully ['recon-alled'](https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all)
-5. This subject should also exist in your pycortex directory, possibly via using [this command](https://gallantlab.github.io/generated/cortex.freesurfer.import_subj.html).
+5. This subject should also exist in your pycortex directory, possibly via using [this command](https://gallantlab.github.io/pycortex/generated/cortex.freesurfer.import_subj.html).
 
 
 ### Step 1: Prepare some data to guide cutting.
