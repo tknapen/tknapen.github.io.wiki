@@ -4,7 +4,7 @@ use `conda` to create separate environments for different projects. This way, yo
 
 ## Installing 'standard' packages
 
-When setting up your environment, it could help to install the `intelpython3_full` package, using `conda create -n myenv python=3.7 -c intel intelpython3_full` since this already installs most of the required machine learning etc software. After, always try to install standard packages using anaconda, i.e. `conda install [-c conda-forge] xxx`, since this will keep your conda environment consistent. If this is not possible, either because a package is not available on conda, or because you need a newer version, use `pip`, which has a larger collection of available software but doesn't check consistency of the environment. So, use this sparingly. 
+When setting up your environment, it could help to install the `intelpython3_full` package, using `conda create -n myenv python=3.X -c intel intelpython3_full` since this already installs most of the required machine learning etc software. After, always try to install standard packages using anaconda, i.e. `conda install [-c conda-forge] xxx`, since this will keep your conda environment consistent. If this is not possible, either because a package is not available on conda, or because you need a newer version, use `pip`, which has a larger collection of available software but doesn't check consistency of the environment. So, use this sparingly. 
 
 ## Installing packages you may want to change
 
