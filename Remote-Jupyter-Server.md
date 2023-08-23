@@ -6,11 +6,7 @@ This tutorial requires you to have followed [the tutorial to create keyless acce
 
     - `ssh node230.labs.vu.nl`
 
-2.  Choose the newest Anaconda version for a x86 Linux distribution from [https://repo.continuum.io/archive/](https://repo.continuum.io/archive/) and download it to node230.labs.vu.nl, preferably your `~/Downloads` folder.
-
-A better option is to use Mamba instead of Anaconda. See: [https://mamba.readthedocs.io/en/latest/mamba-installation.html](https://mamba.readthedocs.io/en/latest/mamba-installation.html) for more information, and download mamba-forge from [https://github.com/conda-forge/miniforge#mambaforge](https://github.com/conda-forge/miniforge#mambaforge)
-
-If you go this route, replace `conda` with `mamba` throughout!
+2.  Choose the newest Anaconda version for a x86 Linux distribution from [https://repo.continuum.io/archive/](https://repo.continuum.io/archive/) and download it to node230.labs.vu.nl, preferably your `~/Downloads` folder. **A better option is to use Mamba instead of Anaconda.** See: [https://mamba.readthedocs.io/en/latest/mamba-installation.html](https://mamba.readthedocs.io/en/latest/mamba-installation.html) for more information, and download mamba-forge from [https://github.com/conda-forge/miniforge#mambaforge](https://github.com/conda-forge/miniforge#mambaforge) **If you go this route, replace `conda` with `mamba` throughout!**
 
 3.  Install anaconda on `node230.labs.vu.nl` (replace file name with the
     name of the downloaded file)
