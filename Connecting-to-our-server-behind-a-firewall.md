@@ -2,13 +2,13 @@
 
 To understand some of the background of what's going on here, please consult a few general-purpose tutorials, such as [this one](https://linuxize.com/post/how-to-setup-passwordless-ssh-login/), or [this one](https://linuxconfig.org/passwordless-ssh). Best to understand what you're doing :)
 
-## Set-up keyless access to `aeneas.labs.vu.nl`
+## Set-up keyless access to `ssh.data.vu.nl`
 
-Because the server `node230.labs.vu.nl` is protected against access from
-outside the university network you need first access `aeneas.labs.vu.nl`,
-which is reachable from outside.
+Because the server `node230.labs.vu.nl` is protected against access from outside the university network you need first access `ssh.data.vu.nl`, which is reachable from outside. An alternative is to use [EDUVPN](https://www.eduvpn.org), which will also let you get past the VU firewall. To activate [EDUVPN on your VU account](https://vu.eduvpn.nl/) you should go to the VU IT desk in person, where they will activate your access. 
 
-1.  Request login credentials for both `aeneas.labs.vu.nl` and `node230.labs.vu.nl` from admin
+The following is for access through ssh, using the vu's ssh entry servers as a stepping stone. 
+
+1.  Request login credentials for `node230.labs.vu.nl` from admin (Tomas, probably). You should already have a VUnetID, with which you can log into `ssh.data.vu.nl`. 
 
     From now on replace any mentioning of $USER in commands
         with the username provided by your system admin without any
@@ -23,32 +23,32 @@ which is reachable from outside.
         want the access to be more secure just enter your desired
         passphrase, but you will need to re-enter this whenever you connect.
 
-3.  Connect to `aeneas.labs.vu.nl` and create a `~/.ssh` folder to store the
+3.  Connect to `ssh.data.vu.nl` and create a `~/.ssh` folder to store the
     keys later on
 
-    - `ssh $USER@aeneas.labs.vu.nl mkdir -p .ssh`
-    - When entering this command for the first time you will need to enter \'yes\' to add `aeneas.labs.vu.nl` to the list of known hosts
+    - `ssh $USER@ssh.data.vu.nl mkdir -p .ssh`
+    - When entering this command for the first time you will need to enter \'yes\' to add `ssh.data.vu.nl` to the list of known hosts
     - Enter the password you were given by your administrator
 
-4.  Upload generate public keys to `aeneas.labs.vu.nl`
+4.  Upload generate public keys to `ssh.data.vu.nl`
 
-    - `cat .ssh/id_rsa.pub | ssh $USER@aeneas.labs.vu.nl "cat >> .ssh/authorized_keys"`
+    - `cat .ssh/id_rsa.pub | ssh $USER@ssh.data.vu.nl "cat >> .ssh/authorized_keys"`
     - Enter the password you were given by your administrator
 
-5.  Set permissions on `aeneas.labs.vu.nl`
+5.  Set permissions on `ssh.data.vu.nl`
 
-    - `ssh $USER@aeneas.labs.vu.nl "chmod 700 .ssh; chmod 640 .ssh/authorized_keys"`
+    - `ssh $USER@ssh.data.vu.nl "chmod 700 .ssh; chmod 640 .ssh/authorized_keys"`
 
-6.  You should now be able to connect to `aeneas.labs.vu.nl` without needing to enter a password.
+6.  You should now be able to connect to `ssh.data.vu.nl` without needing to enter a password.
 
-## Set-up keyless access to `node230.labs.vu.nl` with `aeneas.labs.vu.nl` as an entry point server 
+## Set-up keyless access to `node230.labs.vu.nl` with `ssh.data.vu.nl` as an entry point server 
 
 To be able to connect to `node230.labs.vu.nl` you need to first be able to
-access `aeneas.labs.vu.nl` and configure it as a jump server / proxy. By
-using `aeneas.labs.vu.nl` as a jump server `node230.labs.vu.nl` will see the
+access `ssh.data.vu.nl` and configure it as a jump server / proxy. By
+using `ssh.data.vu.nl` as a jump server `node230.labs.vu.nl` will see the
 connection coming from inside the university network.
 
-1.  Edit `.ssh/config` on your own machine to use `aeneas.labs.vu.nl` as a jump server.
+1.  Edit `.ssh/config` on your own machine to use `ssh.data.vu.nl` as a jump server.
 
     `$EDITOR \~/.ssh/config`
 
@@ -62,7 +62,7 @@ Host *
   ServerAliveCountMax 5
 Host node230.labs.vu.nl
   User $USER
-  ProxyCommand ssh $USER@aeneas.labs.vu.nl -W %h:%p
+  ProxyCommand ssh $USER@ssh.data.vu.nl -W %h:%p
 ```
 
 4.  Save this file and exit.
@@ -73,7 +73,7 @@ Host node230.labs.vu.nl
     - `ssh node230.labs.vu.nl`
 
         - When entering this command for the first time you will need
-            to enter _"yes"_ to add `aeneas.labs.vu.nl` to the list of
+            to enter _"yes"_ to add `ssh.data.vu.nl` to the list of
             known hosts
         - Enter the password you were given by your administrator
 
