@@ -6,7 +6,7 @@ This page gives you a set of steps to take to make sure you're fully connected w
 
 Talk to Tomas, he will make sure you have:
  - access to [Slack](https://knapenlab.slack.com), Notion, etc.
- - user accounts on our servers, see relevant wiki pages here for further manuals
+ - user accounts on our servers, see relevant wiki pages, [here](https://github.com/tknapen/tknapen.github.io/wiki/Connecting-to-our-server-behind-a-firewall), for example, for further manuals
  - membership of the relevant GitHub groups for repo access etc. 
  - Then, read through the [SpinozaCentre wiki](https://www.spinozacentre.nl/scwiki)
 
