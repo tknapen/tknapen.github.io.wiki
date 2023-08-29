@@ -94,7 +94,7 @@ Host node230.labs.vu.nl
 
     - `ssh node230.labs.vu.nl`
 
-## Setting up connection to node230 drives as pseudo local disks on your laptop
+# Setting up connection to node230 drives as pseudo local disks on your laptop
 
 it can be easy to have a direct link to the server's drives in your finder. This is handy for working with text files, etc. If you need to transfer larger files, don't use the finder, but use `scp` or `rsync`!
 
