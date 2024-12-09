@@ -2,13 +2,13 @@
 
 To understand some of the background of what's going on here, please consult a few general-purpose tutorials, such as [this one](https://linuxize.com/post/how-to-setup-passwordless-ssh-login/), or [this one](https://linuxconfig.org/passwordless-ssh). Best to understand what you're doing :)
 
-## Set-up keyless access to `ssh.data.vu.nl`
+## Set-up keyless access to `ssh.data.vu.nl` or `pvsge142.labs.vu.nl`
 
-Because the server `node230.labs.vu.nl` is protected against access from outside the university network you need first access `ssh.data.vu.nl`, which is reachable from outside. An alternative is to use [EDUVPN](https://www.eduvpn.org), which will also let you get past the VU firewall. To activate [EDUVPN on your VU account](https://vu.eduvpn.nl/) you should go to the VU IT desk in person, where they will activate your access. 
+Because the server `node230.labs.vu.nl` is protected against access from outside the university network you need first access `ssh.data.vu.nl` or `pvsge142.labs.vu.nl`, which are reachable from outside. An alternative is to use [EDUVPN](https://www.eduvpn.org), which will also let you get past the VU firewall. To activate [EDUVPN on your VU account](https://vu.eduvpn.nl/) you should go to the VU IT desk in person, where they will activate your access. 
 
 The following is for access through ssh, using the vu's ssh entry servers as a stepping stone. 
 
-1.  Request login credentials for `node230.labs.vu.nl` from admin (Tomas, probably). You should already have a VUnetID, with which you can log into `ssh.data.vu.nl`. 
+1.  Request login credentials for both `pvsge142.labs.vu.nl` and `node230.labs.vu.nl` from admin (Tomas, probably). Alternatively, you should already have a VUnetID, with which you can log into `ssh.data.vu.nl`. 
 
     From now on replace any mentioning of $USER in commands
         with the username provided by your system admin without any
