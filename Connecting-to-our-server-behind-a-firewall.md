@@ -23,32 +23,32 @@ The following is for access through ssh, using the vu's ssh entry servers as a s
         want the access to be more secure just enter your desired
         passphrase, but you will need to re-enter this whenever you connect.
 
-3.  Connect to `ssh.data.vu.nl` and create a `~/.ssh` folder to store the
+3.  Connect to `ssh.data.vu.nl` or `pvsge142.labs.vu.nl` and create a `~/.ssh` folder to store the
     keys later on
 
     - `ssh $USER@ssh.data.vu.nl mkdir -p .ssh`
     - When entering this command for the first time you will need to enter \'yes\' to add `ssh.data.vu.nl` to the list of known hosts
     - Enter the password you were given by your administrator
 
-4.  Upload generate public keys to `ssh.data.vu.nl`
+4.  Upload generate public keys to `ssh.data.vu.nl` or `pvsge142.labs.vu.nl`
 
     - `cat .ssh/id_rsa.pub | ssh $USER@ssh.data.vu.nl "cat >> .ssh/authorized_keys"`
     - Enter the password you were given by your administrator
 
-5.  Set permissions on `ssh.data.vu.nl`
+5.  Set permissions on `ssh.data.vu.nl` or `pvsge142.labs.vu.nl`
 
     - `ssh $USER@ssh.data.vu.nl "chmod 700 .ssh; chmod 640 .ssh/authorized_keys"`
 
-6.  You should now be able to connect to `ssh.data.vu.nl` without needing to enter a password.
+6.  You should now be able to connect to `ssh.data.vu.nl` or `pvsge142.labs.vu.nl` without needing to enter a password.
 
-## Set-up keyless access to `node230.labs.vu.nl` with `ssh.data.vu.nl` as an entry point server 
+## Set-up keyless access to `node230.labs.vu.nl` with `ssh.data.vu.nl` or `pvsge142.labs.vu.nl` as an entry point server 
 
 To be able to connect to `node230.labs.vu.nl` you need to first be able to
-access `ssh.data.vu.nl` and configure it as a jump server / proxy. By
-using `ssh.data.vu.nl` as a jump server `node230.labs.vu.nl` will see the
+access `ssh.data.vu.nl` or `pvsge142.labs.vu.nl` and configure it as a jump server / proxy. By
+using `ssh.data.vu.nl` or `pvsge142.labs.vu.nl` as a jump server `node230.labs.vu.nl` will see the
 connection coming from inside the university network.
 
-1.  Edit `.ssh/config` on your own machine to use `ssh.data.vu.nl` as a jump server.
+1.  Edit `.ssh/config` on your own machine to use `ssh.data.vu.nl` or `pvsge142.labs.vu.nl` as a jump server.
 
     `$EDITOR \~/.ssh/config`
 
@@ -73,13 +73,13 @@ Host node230.labs.vu.nl
     - `ssh node230.labs.vu.nl`
 
         - When entering this command for the first time you will need
-            to enter _"yes"_ to add `ssh.data.vu.nl` to the list of
+            to enter _"yes"_ to add `ssh.data.vu.nl` or `pvsge142.labs.vu.nl` to the list of
             known hosts
         - Enter the password you were given by your administrator
 
 3.  Exit the ssh connection with `node230.labs.vu.nl` by entering `exit`
 
-4.  Connect to `node230.labs.vu.nl` and create the `~/.ssh` folder to store the keys later on - this is similar to what we did for the entry point server `aeneas.labs.vu.nl`
+4.  Connect to `node230.labs.vu.nl` and create the `~/.ssh` folder to store the keys later on - this is similar to what we did for the entry point server `pvsge142.labs.vu.nl`
 
     - `ssh node230.labs.vu.nl mkdir -p .ssh`
     - Enter the password you were given by your administrator
